@@ -1,6 +1,7 @@
 package org.stypox.dicio.skills.calculator
 
 import net.objecthunter.exp4j.ExpressionBuilder
+import org.dicio.numbers.ParserFormatter
 import org.dicio.numbers.unit.Number
 import org.dicio.skill.context.SkillContext
 import org.dicio.skill.skill.SkillInfo
@@ -12,6 +13,86 @@ import org.stypox.dicio.sentences.Sentences.Calculator
 import org.stypox.dicio.sentences.Sentences.CalculatorOperators
 import java.text.DecimalFormat
 import java.text.DecimalFormatSymbols
+import java.util.Locale
+
+private val WORD_REGEX = Regex("\\p{L}+")
+private const val OPERATOR_THRESHOLD = 0.3f
+private const val OPERATOR_PHRASE_THRESHOLD = 0.8f
+
+private fun recognizeOperator(
+    parserFormatter: ParserFormatter?,
+    operatorRecognizerData: StandardRecognizerData<CalculatorOperators>,
+    text: String,
+    minScore: Float,
+): CalculatorOperators? {
+    val (score, result) = operatorRecognizerData.score(MatchHelper(parserFormatter, text), text)
+    return if (score.scoreIn01Range() < minScore) null else result
+}
+
+/**
+ * Vosk frequently transcribes French "deux" as "de" in calculator phrases (e.g. "calcul de fois
+ * sept"). Inside a calculator expression only, rewrite standalone "de" to "deux" when it is
+ * adjacent to a number/operator on the left or to an operator on the right. This keeps operator
+ * phrases like "racine carrée de neuf" and "calcul de deux fois sept" intact, and never touches
+ * durations or dates parsed by dicio-numbers.
+ */
+internal fun normalizeFrenchDeInCalculation(
+    parserFormatter: ParserFormatter?,
+    operatorRecognizerData: StandardRecognizerData<CalculatorOperators>,
+    calculation: String,
+): String {
+    if (parserFormatter == null) return calculation
+    val words = WORD_REGEX.findAll(calculation).toList()
+    var result = calculation
+
+    // Iterate from right to left so earlier word ranges stay valid after replacements.
+    for (index in words.indices.reversed()) {
+        if (words[index].value.lowercase(Locale.ROOT) != "de") continue
+
+        val leftWord = words.getOrNull(index - 1)?.value
+        // Use integer values only, so fraction words like "moitié" or "quart" are not
+        // mistaken for a preceding number in phrases such as "moitié de dix".
+        val leftIsNumber = leftWord != null &&
+            parserFormatter.extractNumber(leftWord).parseFirstIfInteger() != null
+        val leftIsOperator = leftWord != null &&
+            recognizeOperator(
+                parserFormatter, operatorRecognizerData, " $leftWord ", OPERATOR_PHRASE_THRESHOLD
+            ) != null
+        val rightIsOperator = rightIsOperator(
+            parserFormatter, operatorRecognizerData, calculation, words, index + 1
+        )
+
+        if (leftIsNumber || leftIsOperator || rightIsOperator) {
+            val word = words[index]
+            result = result.substring(0, word.range.first) +
+                "deux" +
+                result.substring(word.range.last + 1)
+        }
+    }
+    return result
+}
+
+private fun rightIsOperator(
+    parserFormatter: ParserFormatter,
+    operatorRecognizerData: StandardRecognizerData<CalculatorOperators>,
+    calculation: String,
+    words: List<MatchResult>,
+    startIndex: Int,
+): Boolean {
+    for (endIndex in startIndex..minOf(words.size - 1, startIndex + 2)) {
+        val slice = calculation.substring(
+            words[startIndex].range.first,
+            words[endIndex].range.last + 1,
+        )
+        if (recognizeOperator(
+                parserFormatter, operatorRecognizerData, " $slice ", OPERATOR_PHRASE_THRESHOLD
+            ) != null
+        ) {
+            return true
+        }
+    }
+    return false
+}
 
 class CalculatorSkill(
     correspondingSkillInfo: SkillInfo,
@@ -24,13 +105,7 @@ class CalculatorSkill(
         operatorSection: StandardRecognizerData<CalculatorOperators>,
         text: String
     ): CalculatorOperators? {
-        val helper = MatchHelper(ctx.parserFormatter, text)
-        val (score, result) = operatorSection.score(helper, text)
-        return if (score.scoreIn01Range() < 0.3) {
-            null
-        } else {
-            result
-        }
+        return recognizeOperator(ctx.parserFormatter, operatorSection, text, OPERATOR_THRESHOLD)
     }
 
     private fun numberToString(decimalFormat: DecimalFormat, number: Number): String {
@@ -44,7 +119,8 @@ class CalculatorSkill(
     override suspend fun generateOutput(ctx: SkillContext, inputData: Calculator): SkillOutput {
         val textWithNumbers: List<Any>? = when (inputData) {
             is Calculator.Calculate -> inputData.calculation
-        }?.let { ctx.parserFormatter?.extractNumber(it)?.parseMixedWithText() }
+        }?.let { normalizeFrenchDeInCalculation(ctx.parserFormatter, operatorRecognizerData, it) }
+            ?.let { ctx.parserFormatter?.extractNumber(it)?.parseMixedWithText() }
         if (textWithNumbers.isNullOrEmpty()
             || (textWithNumbers.size == 1 && textWithNumbers[0] !is Number)) {
             return CalculatorOutput(null, "", "")
