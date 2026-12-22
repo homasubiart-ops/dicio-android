@@ -268,6 +268,9 @@
     <string name="about_repository_title">Dépôt du code source</string>
     <string name="about_issues_title">Vous avez trouvé un bug ?</string>
     <string name="about_privacy_description">Dicio se connecte à des services externes uniquement lorsqu\'une compétence est censée le faire, ou pour télécharger des modèles d\'apprentissage automatique pendant la configuration. Tous les traitements de la parole sont effectués localement sur l\'appareil, et la plupart des compétences peuvent être utilisées hors ligne.</string>
+    <string name="skill_name_locate_phone">Retrouver le téléphone</string>
+    <string name="skill_sentence_example_locate_phone">Où es-tu ?</string>
+    <string name="skill_sentence_locate_phone">Je suis ici !</string>
     <string name="about_description">Un assistant vocal multilingue, exécuté en local et libre</string>
     <string name="about_contributing_description">Dicio est développé par des volontaires du monde entier. Vous pouvez aider aussi en contribuant à améliorer le code, en traduisant et même en ajoutant de nouvelles compétences !</string>
 </resources>

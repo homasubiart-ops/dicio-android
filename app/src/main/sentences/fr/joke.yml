@@ -1,0 +1,5 @@
+command:
+  - (raconte|raconter|racontez|dis|dire|dites|donne|donner|donnez|cite|fais|faire) (moi|nous)? (une|un|des|d autres)? (bonne|bon|drôle|amusante|humoristique)? (blague<s?>|plaisanterie<s?>|devinette<s?>|histoire<s?> drôle<s?>)
+  - (je veux|je voudrais|j aimerais|est ce que tu connais|tu connais|connais tu|tu as|as tu|vous avez) (une|des|d autres)? (bonne|drôle|amusante)? (blague<s?>|plaisanterie<s?>|devinette<s?>|histoire<s?> drôle<s?>)
+  - (fais moi rire|amuse moi|égaye moi|remonte moi le moral)( avec (une|des)? (bonne|drôle|amusante)? (blague<s?>|plaisanterie<s?>))?
+  - dis (moi)? quelque chose de (drôle|amusant|fun|humoristique)

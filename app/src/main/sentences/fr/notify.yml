@@ -1,0 +1,5 @@
+notifications:
+  - (lis<ez?>|lire|dis<ez?>|dites|annonce<r|z?>|montre<r|z?>|raconte<r|z?>) (moi|nous)? (s il te plait|s il vous plait)? (mes|les|toutes mes)? (nouvelle<s?>|dernière<s?>)? notification<s?> (à voix haute|tout haut)?
+  - (quelle<s?>|quel<s?>) (sont|sont les)? (mes|les)? (nouvelle<s?>|dernière<s?>)? notification<s?>
+  - (quelle<s?>|lis moi|dis moi|montre moi) (mes|les|toutes les)? (nouvelle<s?>|dernière<s?>)? notification<s?> (reçue<s?>|recue<s?>)?
+  - (y a t il|ai je|as tu|j ai|il y a) (des|de nouvelle<s?>|des nouvelle<s?>)? notification<s?>

@@ -1,2 +1,3 @@
 calculate:
   - calcule<r|z?>|(calcule<r|z?>? combien fait|font) .calculation.
+  - (combien fait|combien font|combien vaut|combien valent|quelle est la valeur de|qu est ce que fait|évalue<r|z?>|résous|résoudre|calcul de) .calculation.

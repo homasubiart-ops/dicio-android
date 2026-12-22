@@ -1,2 +1,5 @@
 query:
   - quelle est? l? heure (il est)|(est il)?
+  - (donne moi|dis moi)? l? heure (actuelle|locale|qu il est)?
+  - il est quelle heure
+  - quelle heure est il maintenant

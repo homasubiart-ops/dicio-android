@@ -1,17 +1,18 @@
 addition:
-  - plus
+  - plus|ajoute<r|z?>|addition|somme de
 
 subtraction:
-  - moins
+  - moins|soustraire|soustrais|soustraisez|soustraction de|retire<r|z?>|(difference entre)
 
 multiplication:
-  - fois|(multiplié par)
+  - fois|(multiplié par)|multiplie<r|z?>|multiplication par
 
 division:
-  - sur|(divisé par)
+  - sur|(divisé par)|divise<r|z?>|division par
 
 power:
-  - ((à la)? puissance)|(à l)? exposant
+  - ((à la)? puissance)|(à l)? exposant|(élevé à la puissance)
 
 square_root:
   - la? racine carrée de?
+  - racine carrée

@@ -1,2 +1,3 @@
 query:
   - ouvrir|ouvre<z?>|lance<r|z?>|charge<r|z?>|execute<r|z?> (l? app|application)? .what.
+  - (affiche<r|z?>|démarre<r|z?>|exécute<r|z?>) (l? app|application)? .what.

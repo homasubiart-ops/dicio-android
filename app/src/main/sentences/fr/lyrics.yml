@@ -3,3 +3,6 @@ query:
   - .song. paroles|texte
   - paroles|texte de .song.
   - comment s appelle (la? musique|chanson) (qui dit|(va avec?)|chante)|(avec (le? texte)|(les? paroles)) .song.
+  - (quelles sont|quels sont|donne<r|z?>|affiche<r|z?>|montre<r|z?>) les paroles de .song.
+  - (chante|chanter|chante moi) .song.
+  - quelle est la chanson (qui dit|avec les paroles|dont les paroles disent) .song.

@@ -1,0 +1,4 @@
+query:
+  - (navigue<r|z?>|emmene<r|z?>|conduis|conduisez|mene<r|z?>|direction<s?>|itinéraire|route|va|vas|allons) (moi|nous|y)? (vers|à|a|en direction de|jusqu à|au|aux)? .where.
+  - (montre<r|z?>|donne<r|z?>|indique<r|z?>) (moi|nous)? (le chemin|la route|l itinéraire|les directions|un itinéraire) (vers|pour|de|à|a|au|aux)? .where.
+  - ou (est|sont|se trouve<nt?>|se situe<nt?>) (le|la|les|l)? .where.
