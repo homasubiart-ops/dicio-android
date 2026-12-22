@@ -2,8 +2,9 @@ stop:
   - arrête|cesse d<e?>? m? écouter
   - (n écoute)|(ne m écoute) pas|plus
   - (tais toi)|silence
-  - mute|coupe|désactive|éteins le? (micro phone?)|microphone
-  - coupe|désactive|éteins toi|(le son)
+  - mute|muet|coupe|désactive
+  - (mute|muet|coupe|désactive) le? ((micro phone?)|microphone)
+  - (coupe|désactive) (toi|(le son))
 
 start:
   - commence|(mets toi)|recommence à? écouter

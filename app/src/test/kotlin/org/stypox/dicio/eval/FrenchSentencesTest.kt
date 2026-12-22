@@ -2,6 +2,7 @@ package org.stypox.dicio.eval
 
 import io.kotest.core.spec.style.StringSpec
 import io.kotest.matchers.doubles.shouldBeGreaterThan
+import io.kotest.matchers.doubles.shouldBeLessThan
 import io.kotest.matchers.floats.shouldBeGreaterThan
 import io.kotest.matchers.shouldBe
 import org.dicio.numbers.ParserFormatter
@@ -69,9 +70,18 @@ class FrenchSentencesTest : StringSpec({
         (mixed[2] as Number).integerValue() shouldBe 7
     }
 
-    "flashlight recognizes both on and off without overlapping" {
+    "flashlight recognizes bare nouns/verbs and both on and off without overlapping" {
         val flashlight = Sentences.Flashlight[LANG]!!
         for (input in listOf(
+            "lampe",
+            "lumière",
+            "lampe torche",
+            "lampe de poche",
+            "torche",
+            "allume",
+            "allumer",
+            "allumez",
+            "active",
             "allume la lampe torche",
             "allume la lampe de poche",
             "active la torche",
@@ -82,6 +92,10 @@ class FrenchSentencesTest : StringSpec({
             result shouldBe Sentences.Flashlight.TurnOn
         }
         for (input in listOf(
+            "éteins",
+            "éteindre",
+            "éteind",
+            "éteint",
             "éteins la lampe torche",
             "éteins la lampe de poche",
             "coupe la torche",
@@ -90,6 +104,15 @@ class FrenchSentencesTest : StringSpec({
             val (score, result) = flashlight.score(MatchHelper(formatter, input), input)
             score.scoreIn01Range() shouldBeGreaterThan 0.85f
             result shouldBe Sentences.Flashlight.TurnOff
+        }
+
+        // "éteins" alone belongs to the flashlight, not to the listening skill
+        val listening = Sentences.Listening[LANG]!!
+        listening.score01("éteins") shouldBeLessThan 0.85
+        for (input in listOf("mute", "muet", "coupe", "désactive", "silence")) {
+            val (score, result) = listening.score(MatchHelper(formatter, input), input)
+            score.scoreIn01Range() shouldBeGreaterThan 0.85f
+            result shouldBe Sentences.Listening.Stop
         }
     }
 

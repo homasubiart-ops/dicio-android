@@ -1,9 +1,14 @@
 turn_on:
-  - (allume<r|z?>|active<r|z?>|enclenche<r|z?>) (la|le|l)? (lampe torche|(lampe de poche)|torche|flashlight|flash|lumiere|lampe)
-  - (allume<r|z?>|active<r|z?>) (la|le|l)? (lampe torche|(lampe de poche)|torche|flashlight|flash|lumiere|lampe) (on|allumee|activee)
-  - (lampe torche|(lampe de poche)|torche|flashlight|flash|lumiere|lampe) (on|allume<e?>|active<e?>)
+  - lampe|lumiere|torche|flashlight|flash
+  - lampe torche
+  - lampe de poche
+  - allume|allumer|allumez|active|activer|activez|enclenche|enclencher|enclenchez
+  - (allume<r|z?>|active<r|z?>|enclenche<r|z?>) (la|le|l)? ((lampe torche)|(lampe de poche)|torche|flashlight|flash|lumiere|lampe)
+  - (allume<r|z?>|active<r|z?>) (la|le|l)? ((lampe torche)|(lampe de poche)|torche|flashlight|flash|lumiere|lampe) (on|allumee|activee)
+  - ((lampe torche)|(lampe de poche)|torche|flashlight|flash|lumiere|lampe) (on|allume<e?>|active<e?>)
 
 turn_off:
-  - (eteindre|eteint|eteins|eteignez|desactive<r|z?>|coupe<r|z?>|arrete<r|z?>) (la|le|l)? (lampe torche|(lampe de poche)|torche|flashlight|flash|lumiere|lampe)
-  - (eteindre|eteint|eteins|eteignez|desactive<r|z?>|coupe<r|z?>) (la|le|l)? (lampe torche|(lampe de poche)|torche|flashlight|flash|lumiere|lampe) (off|eteinte|desactivee)
-  - (lampe torche|(lampe de poche)|torche|flashlight|flash|lumiere|lampe) (off|eteint<e?>|desactive<e?>)
+  - éteins|éteindre|éteind|éteint|éteignez
+  - (eteindre|eteind|eteint|eteins|eteignez|desactive<r|z?>|coupe<r|z?>|arrete<r|z?>) (la|le|l)? ((lampe torche)|(lampe de poche)|torche|flashlight|flash|lumiere|lampe)
+  - (eteindre|eteind|eteint|eteins|eteignez|desactive<r|z?>|coupe<r|z?>) (la|le|l)? ((lampe torche)|(lampe de poche)|torche|flashlight|flash|lumiere|lampe) (off|eteinte|desactivee)
+  - ((lampe torche)|(lampe de poche)|torche|flashlight|flash|lumiere|lampe) (off|eteint<e?>|desactive<e?>)
