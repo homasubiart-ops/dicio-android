@@ -1,5 +1,10 @@
 query:
   - quelle est? l? heure (il est)|(est il)?
-  - (donne moi|dis moi)? l? heure (actuelle|locale|qu il est)?
+  - donne moi l? heure (actuelle|locale)?
+  - donne moi l? heure qu il est?
+  - dis moi l? heure (actuelle|locale)?
+  - dis moi l? heure qu il est?
+  - l? heure (actuelle|locale)?
+  - l? heure qu il est?
   - il est quelle heure
   - quelle heure est il maintenant

@@ -1,18 +1,23 @@
 play:
-  - (joue|jouer|jouez)|((re)?(mets|mais|mettez|mettre) sur play)| (la|le)? chanson|média|piste|musique|audio|film|stream
+  - (joue|jouer|jouez|((re)?(mets|mais|mettez|mettre) sur play)) (de )? (la|le)? (chanson|média|piste|musique|audio|film|stream)
   - démarre|démarrer|démarrez|allume|allumer|allumez le lecteur
   - continue|continuer|continuez la? lecture
-  - (lance|lancer|lancez|reprends|reprendre|reprise de|démarre|démarrer|démarrage de) (la|le|l)? (chanson|média|piste|musique|audio|vidéo|film|stream|lecture|playlist)
+  - (lance|lancer|lancez|reprends|reprendre|démarre|démarrer|(reprise de)|(démarrage de)) (la|le|l)? (chanson|média|piste|musique|audio|vidéo|film|stream|lecture|playlist)
 
 pause:
-  - mais|mets|mettez|mettre (la|le? chanson|média|piste sur pause)|(sur pause la|le? chanson|média|piste|musique|audio|film|stream)
-  - (pause|mettre en pause|mets en pause|suspends|suspendre) (la|le|l)? (chanson|média|piste|musique|audio|vidéo|film|stream|lecture)?
+  - (mais|mets|mettez|mettre) (la|le|l)? (chanson|média|piste|musique|audio|vidéo|film|stream|lecture) sur pause
+  - (mais|mets|mettez|mettre) sur pause (la|le|l)? (chanson|média|piste|musique|audio|vidéo|film|stream|lecture)
+  - (pause|(mettre en pause)|(mets en pause)|suspends|suspendre) (la|le|l)? (chanson|média|piste|musique|audio|vidéo|film|stream|lecture)?
 
 previous:
-  - (joue|jouer|jouez|mais|mets|mettez|mettre)? la|le? (chanson|média|piste|musique|audio|film|stream précédent<e?>)|(précédent<e?> chanson|média|piste|musique|audio|film|stream)
-  - remettre la|le? (chanson|média|piste|musique|audio|film|stream précédent<e?>)? au début
-  - (précédent<e?>|piste précédente|chanson précédente|morceau précédent|reviens en arrière|rembobine<r|z?>)
+  - (joue|jouer|jouez|mais|mets|mettez|mettre)? (la|le|l)? (chanson|média|piste|musique|audio|film|stream) précédent<e?>
+  - remettre (la|le)? ((chanson|média|piste|musique|audio|film|stream) précédent<e?>)? au début
+  - précédent<e?>
+  - (piste|chanson|morceau) précédent<e?>
+  - reviens en arrière
+  - rembobine<r|z?>
 
 next:
-  - (joue|jouer|jouez|mais|mets|mettez|mettre|(passe à)|(passer à)|(passez à))? la|le? chanson|média|piste|musique|audio|film|stream suivant<e?>
-  - (passe|passer|saute|sauter|avance|avancer|suivant<e?>|piste suivante|chanson suivante|morceau suivant)
+  - (joue|jouer|jouez|mais|mets|mettez|mettre|(passe à)|(passer à)|(passez à))? (la|le|l)? (chanson|média|piste|musique|audio|film|stream) suivant<e?>
+  - (passe|passer|saute|sauter|avance|avancer|suivant<e?>)
+  - (piste|chanson|morceau) suivant<e?>

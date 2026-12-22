@@ -1,11 +1,11 @@
 current:
-  - (quelle est)? la? météo ((à|en .where.)|dehors)?
-  - quel? temps fait il ((à|en .where.)|dehors)?
+  - (quelle est)? la? météo ((à .where.)|(en .where.)|dehors)?
+  - quel? temps fait il ((à .where.)|(en .where.)|dehors)?
   - fait il froid|frais|tiède|chaud|humide dehors?
   - (est ce que)? le? temps est il? pluvieux|mauvais ((à .where.)|dehors)?
   - temps .where.
   - quel est le? temps dehors?
   - météo (à|a|en|pour|de)? .where.
-  - (quel temps|quelle météo|comment est le temps|comment est la météo) (fait il)? ((à|a|en|pour) .where.|dehors)?
-  - (fait il|est ce qu il fait) (beau|soleil|froid|chaud|frais|pluvieux|nuageux|venteux|neige) ((à|a|en) .where.|dehors)?
-  - (est ce qu il pleut|pleut il|il pleut|il neige) ((à|a|en) .where.|dehors)?
+  - ((quel temps)|(quelle météo)|(comment est le temps)|(comment est la météo)) (fait il)? (((à|a|en|pour) .where.)|dehors)?
+  - ((fait il)|(est ce qu il fait)) (beau|soleil|froid|chaud|frais|pluvieux|nuageux|venteux|neige) (((à|a|en) .where.)|dehors)?
+  - ((est ce qu il pleut)|(pleut il)|(il pleut)|(il neige)) (((à|a|en) .where.)|dehors)?

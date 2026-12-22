@@ -1,8 +1,12 @@
 query:
-  - trouve<r|z?>|<re?>cherche<r|z?>|charge<r|z?>|consulte<r|z?>|(quelles sont) (pour? moi)? les|le? paroles|texte (de (la musique|chanson)?)?  .song.
+  - trouve<r|z?>|<re?>cherche<r|z?>|charge<r|z?>|consulte<r|z?>|(quelles sont) (pour? moi)? les|le? paroles|texte (de ((la musique)|chanson)?)?  .song.
   - .song. paroles|texte
   - paroles|texte de .song.
-  - comment s appelle (la? musique|chanson) (qui dit|(va avec?)|chante)|(avec (le? texte)|(les? paroles)) .song.
-  - (quelles sont|quels sont|donne<r|z?>|affiche<r|z?>|montre<r|z?>) les paroles de .song.
-  - (chante|chanter|chante moi) .song.
-  - quelle est la chanson (qui dit|avec les paroles|dont les paroles disent) .song.
+  - comment s appelle ((la? musique)|chanson) (qui dit|(va avec?)|chante) .song.
+  - comment s appelle ((la? musique)|chanson) avec ((le? texte)|(les? paroles)) .song.
+  - (quelles|quels) sont les paroles de .song.
+  - (donne<r|z?>|affiche<r|z?>|montre<r|z?>) les paroles de .song.
+  - (chante|chanter) (moi)? .song.
+  - quelle est la chanson qui dit .song.
+  - quelle est la chanson avec les paroles .song.
+  - quelle est la chanson dont les paroles disent .song.

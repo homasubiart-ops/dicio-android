@@ -1,3 +1,14 @@
 calculate:
-  - calcule<r|z?>|(calcule<r|z?>? combien fait|font) .calculation.
-  - (combien fait|combien font|combien vaut|combien valent|quelle est la valeur de|qu est ce que fait|évalue<r|z?>|résous|résoudre|calcul de) .calculation.
+  - calcule<r|z?> .calculation.
+  - calcule<r|z?> combien fait .calculation.
+  - calcule<r|z?> combien font .calculation.
+  - combien fait .calculation.
+  - combien font .calculation.
+  - combien vaut .calculation.
+  - combien valent .calculation.
+  - quelle est la valeur de .calculation.
+  - qu est ce que fait .calculation.
+  - évalue<r|z?> .calculation.
+  - résous .calculation.
+  - résoudre .calculation.
+  - calcul de .calculation.

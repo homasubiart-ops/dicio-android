@@ -1,17 +1,17 @@
 set:
-  - timer|(rappelle moi dans) .duration.
-  - (mettre un?)|configure|démarre|créer un? (.duration.? timer)|(timer pour|de .duration. (appelé|nommé|surnommé|(avec le nom) .name.)?)
-  - ajoute un timer (de|qui dure) .duration.
-  - (règle|régler|mettre|mets|mettez|démarre|démarrer|démarrez|crée|créer|ajoute|ajouter|programme|programmer) (un|une|le|la)? (minuteur|timer|alarme|sonnerie|rappel) (de|pour|dans|à|a) .duration. ((appelé|nommé|surnommé|avec le nom) .name.)?
-  - (rappelle|rappeler|rappellez|sonne|sonner|alerte) moi dans .duration.
+  - (timer|(rappelle moi dans)) .duration.
+  - (mettre|créer|configure|démarre) un? timer (de .duration.)?
+  - timer (de|pour) .duration. ((appelé|nommé|surnommé|(avec le nom)) .name.)?
+  - ajoute un timer (de|(qui dure)) .duration.
+  - (règle|régler|mettre|mets|mettez|démarre|démarrer|démarrez|crée|créer|ajoute|ajouter|programme|programmer) (un|une|le|la)? (minuteur|timer|alarme|sonnerie|rappel) (de|pour|dans|à|a) .duration. ((appelé|nommé|surnommé|(avec le nom)) .name.)?
+  - (rappelle|rappeler|rappelez|sonne|sonner|alerte) moi dans .duration.
   - (alarme|minuteur|timer|rappel|sonnerie) (de|pour|dans) .duration.
 
 cancel:
-  - annule|arrête le|stop? (.name.? timer<s?>)|(timer<s?> appelé|nommé|surnommé|(avec le nom) .name.)
-  - (annule|annuler|arrête|arrêter|stop|stoppe|stopper|désactive|désactiver|supprime|supprimer|éteins|éteindre) (le|la|l|mon|ma|mes)? (minuteur|timer|alarme|sonnerie|rappel<s?>) ((appelé|nommé|surnommé|avec le nom) .name.)?
+  - (annule|annuler|arrête|arrêter|stop|stoppe|stopper|désactive|désactiver|supprime|supprimer|éteins|éteindre) (le|la|l|mon|ma|mes)? (minuteur|timer|alarme|sonnerie|rappel<s?>) ((appelé|nommé|surnommé|(avec le nom)) .name.)?
 
 query:
-  - combien de temps (est laissé?)|(reste t il)? sur le? (.name.? timer<s?>)|(timer<s?> appelé|nommé|surnommé|(avec le nom) .name.)
-  - quand est ce que le? (.name.? timer<s?>)|(timer<s?> appelé|nommé|surnommé|(avec le nom) .name.) va? expire<r?>|(se? termine<r?>)
-  - (combien de temps|quel temps) (reste|reste t il|est laissé|est resté)? (sur|de|du)? (le|la|l|mon)? (minuteur|timer|alarme|rappel<s?>)?
-  - quand (est ce que|va|doit)? (le|la|l|mon)? (minuteur|timer|alarme|rappel) (expirer|se terminer|sonner)?
+  - combien de temps ((reste)|(reste t il)|(est laissé))? (sur|de)? (le|la|l|mon)? (minuteur|timer|alarme|rappel<s?>)
+  - quand est ce que (le|la|l|mon)? (minuteur|timer|alarme|rappel) (expire<r?>|(se termine<r?>))
+  - ((combien de temps)|(quel temps)) ((reste)|(reste t il)|(est laissé)|(est resté))? (sur|de|du)? (le|la|l|mon)? (minuteur|timer|alarme|rappel<s?>)?
+  - quand ((est ce que)|va|doit)? (le|la|l|mon)? (minuteur|timer|alarme|rappel) (expirer|(se terminer)|sonner)?

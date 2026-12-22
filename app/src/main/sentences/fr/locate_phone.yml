@@ -1,7 +1,7 @@
 command:
-  - ou (es|êtes|est|sont|se trouve<nt?>|se situe<nt?>) (tu|vous|mon telephone|mon smartphone|mon portable|mon mobile|mon handy)?
+  - ou (es|êtes|est|sont|(se trouve<nt?>)|(se situe<nt?>)) (tu|vous|(mon telephone)|(mon smartphone)|(mon portable)|(mon mobile)|(mon handy))?
   - ou est (mon|ma|le|l)? (telephone|smartphone|portable|mobile|handy|gsm|appareil)
   - ou (as|avez|ai) (tu|vous|je)? (mis|pos<e?>|laiss<e?>|rang<e?>|oubli<e?>|perdu) (mon|le|l)? (telephone|smartphone|portable|mobile|handy|gsm)?
-  - ou (tu|vous) es (pass<e?>|cach<e?>|enfin|maintenant)? (mon telephone|mon smartphone|mon portable|mon mobile|mon handy)?
-  - ou (as tu|avez vous|ai je) (mis|pos<e?>|laiss<e?>|oubli<e?>|perdu) (mon|le)? (telephone|smartphone|portable|mobile|handy|gsm)
+  - ou (tu|vous) es (pass<e?>|cach<e?>|enfin|maintenant)? ((mon telephone)|(mon smartphone)|(mon portable)|(mon mobile)|(mon handy))?
+  - ou ((as tu)|(avez vous)|(ai je)) (mis|pos<e?>|laiss<e?>|rang<e?>|oubli<e?>|perdu) (mon|le)? (telephone|smartphone|portable|mobile|handy|gsm)
   - retrouve (mon|le|l)? (telephone|smartphone|portable|mobile|handy|gsm)

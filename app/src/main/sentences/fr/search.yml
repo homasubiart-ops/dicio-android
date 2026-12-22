@@ -1,3 +1,3 @@
 query:
-  - <re?>cherche<r|z?>|consulte<r|z?> ((ce que)|(ce qu est)|si)? .what. est? (sur internet|(l internet)|(le? web))?
-  - (cherche|chercher|recherche|rechercher|trouve|trouver|consulte|consulter) (sur internet|sur le web|sur l internet|en ligne|dans le web)? .what.
+  - (<re?>cherche<r|z?>|consulte<r|z?>) ((ce que)|(ce qu est)|si)? .what. est? ((sur internet)|(l internet)|(le? web))?
+  - (cherche|chercher|recherche|rechercher|trouve|trouver|consulte|consulter) ((sur internet)|(sur le web)|(sur l internet)|(en ligne)|(dans le web))? .what.

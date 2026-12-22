@@ -1,8 +1,8 @@
 translate:
-  - (traduis<ez?>|traduire|traduction de) (moi|nous)? .query. (de|d|du|depuis) .source. (en|vers|au|à|a) .target.
-  - (traduis<ez?>|traduire) (moi|nous)? .query. (de|d|du|depuis) .source.
-  - (traduis<ez?>|traduire) (moi|nous)? .query. (en|vers|au|à|a) .target.
-  - (traduis<ez?>|traduire) (moi|nous)? .query.
+  - (traduis|traduire|traduisez|(traduction de)) (moi|nous)? .query. (de|d|du|depuis) .source. (en|vers|au|à|a) .target.
+  - (traduis|traduire|traduisez) (moi|nous)? .query. (de|d|du|depuis) .source.
+  - (traduis|traduire|traduisez) (moi|nous)? .query. (en|vers|au|à|a) .target.
+  - (traduis|traduire|traduisez) (moi|nous)? .query.
   - comment (dit|dis|écrit|appelle) (on|tu|vous) .query. (en|vers|au|à|a) .target.
-  - (dis<ez?>|dites|sais tu|savez vous) (moi|nous)? comment (dire|traduire|écrire) .query. (en|vers|au|à|a) .target.
-  - (quel est|quelle est|c est quoi) (la traduction|le mot|le sens) de .query. (en|vers|au|à|a) .target.
+  - (dis|dites|(sais tu)|(savez vous)) (moi|nous)? comment (dire|traduire|écrire) .query. (en|vers|au|à|a) .target.
+  - ((quel est)|(quelle est)|(c est quoi)) ((la traduction)|(le mot)|(le sens)) de .query. (en|vers|au|à|a) .target.
